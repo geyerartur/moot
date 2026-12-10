@@ -1,0 +1,11 @@
+pre-commit:
+  commands:
+    clang-format:
+      glob:
+        - "*.{c,h}"
+        - "**/*.{c,h}"
+      run: clang-format -i {staged_files}
+      stage_fixed: true
+
+    whitespace:
+      run: git diff --cached --check
